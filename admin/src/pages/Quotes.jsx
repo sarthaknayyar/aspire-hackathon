@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   BarChart,
   Bar,
@@ -15,9 +15,9 @@ import {
   Scatter,
   CartesianGrid,
 } from "recharts";
+import { BarChart3, PieChart as PieIcon, TrendingUp, Cpu } from "lucide-react";
 
 const AdminDashboard = () => {
-  const [grievances, setGrievances] = useState([]);
   const [total, setTotal] = useState(0);
   const [pendingGrievances, setPendingGrievances] = useState(0);
   const [closedGrievances, setClosedGrievances] = useState(0);
@@ -27,24 +27,35 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchGrievances = async () => {
       try {
-        const response = await fetch("https://aspire-hackathon.onrender.com/grievance/allGrievances", {
-          method: "GET",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-        });
+        const response = await fetch(
+          "https://aspire-hackathon.onrender.com/grievance/allGrievances",
+          {
+            method: "GET",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+          }
+        );
 
         if (response.ok) {
           const data = await response.json();
-          setGrievances(data);
+          const list = Array.isArray(data) ? data : [];
 
-          // Compute status counts
-          const total = data.length;
-          const pending = data.filter((g) => g.currentStatus !== "Resolution Provided" && g.currentStatus !== "Rejected" && g.currentStatus !== "Under Review").length;
-          const closed = data.filter((g) => g.currentStatus === "Resolution Provided" || g.currentStatus === "Rejected").length;
-          // const spam = data.filter((g) => g.isspam === false).length;
-          const spam = 1;
-          setSpam(spam);
-          setTotal(total);
+          const totalCount = list.length;
+          const pending = list.filter(
+            (g) =>
+              g.currentStatus !== "Resolution Provided" &&
+              g.currentStatus !== "Rejected" &&
+              g.currentStatus !== "Under Review"
+          ).length;
+          const closed = list.filter(
+            (g) =>
+              g.currentStatus === "Resolution Provided" ||
+              g.currentStatus === "Rejected"
+          ).length;
+          const spamCount = list.filter((g) => g.isSpam).length;
+
+          setSpam(spamCount);
+          setTotal(totalCount);
           setPendingGrievances(pending);
           setClosedGrievances(closed);
         } else {
@@ -58,15 +69,16 @@ const AdminDashboard = () => {
     fetchGrievances();
   }, []);
 
-  // BarChart Data (Updated after grievances are fetched)
   const barData = [
     { name: "Pending", value: pendingGrievances },
     { name: "Resolved", value: closedGrievances },
-    { name: "Under Review", value: total-pendingGrievances-closedGrievances },
+    {
+      name: "Under Review",
+      value: Math.max(0, total - pendingGrievances - closedGrievances),
+    },
     { name: "Spam", value: spam },
   ];
 
-  // PieChart Data (Static for now)
   const pieData = [
     { name: "Public Safety", value: 80 },
     { name: "Water Supply", value: 60 },
@@ -76,7 +88,6 @@ const AdminDashboard = () => {
     { name: "Others", value: 30 },
   ];
 
-  // LineChart Data (Static for now)
   const lineData = [
     { name: "Jan", value: 120 },
     { name: "Feb", value: 95 },
@@ -88,7 +99,6 @@ const AdminDashboard = () => {
     { name: "Aug", value: 270 },
   ];
 
-  // ScatterChart Data (Static for now)
   const scatterData = [
     { x: 5, y: 40 },
     { x: 10, y: 90 },
@@ -99,30 +109,43 @@ const AdminDashboard = () => {
   ];
 
   return (
-    <div className="p-8 overflow-y-hidden bg-gray-100">
-      <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
-        🏛️ Insights 
-      </h2>
+    <div className="max-w-7xl mx-auto space-y-6">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-green-700 mb-1">
+          Analytics &amp; Telemetry
+        </p>
+        <h2 className="text-2xl font-bold text-gray-900 tracking-tight">Insights</h2>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Grievance Status Overview */}
-        <div className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-transform transform hover:scale-105">
-          <h3 className="text-xl font-semibold text-gray-700 mb-4">📊 Grievance Status Overview</h3>
-          <ResponsiveContainer width="100%" height={250}>
+        <div className="bg-white border border-gray-200 p-6 rounded-xl shadow-xs">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+            <h3 className="text-base font-bold text-gray-800">
+              Grievance Status Overview
+            </h3>
+            <BarChart3 size={18} className="text-indigo-600" />
+          </div>
+          <ResponsiveContainer width="100%" height={260}>
             <BarChart data={barData}>
-              <XAxis dataKey="name" />
-              <YAxis />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+              <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#4B5563" }} />
+              <YAxis tick={{ fontSize: 12, fill: "#4B5563" }} />
               <Tooltip />
-              <Bar dataKey="value" fill="#4F46E5" />
+              <Bar dataKey="value" fill="#4F46E5" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         {/* Grievance Categories Breakdown */}
-        <div className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-transform transform hover:scale-105">
-          <h3 className="text-xl font-semibold text-gray-700 mb-4">📌 Grievance Categories</h3>
-          <ResponsiveContainer width="100%" height={250}>
+        <div className="bg-white border border-gray-200 p-6 rounded-xl shadow-xs">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+            <h3 className="text-base font-bold text-gray-800">
+              Grievance Categories
+            </h3>
+            <PieIcon size={18} className="text-emerald-600" />
+          </div>
+          <ResponsiveContainer width="100%" height={260}>
             <PieChart>
               <Pie
                 data={pieData}
@@ -130,15 +153,16 @@ const AdminDashboard = () => {
                 nameKey="name"
                 cx="50%"
                 cy="50%"
-                innerRadius={50}
-                outerRadius={100}
-                label={({ name, percent }) => `${name} (${(percent * 100).toFixed(0)}%)`}
+                innerRadius={52}
+                outerRadius={96}
+                label={({ name, percent }) =>
+                  `${name} (${(percent * 100).toFixed(0)}%)`
+                }
               >
                 {pieData.map((entry, index) => (
                   <Cell
-                    key={`cell-${index}`}
+                    key={entry.name}
                     fill={colors[index % colors.length]}
-                    className="transition-all duration-300 hover:opacity-75"
                   />
                 ))}
               </Pie>
@@ -148,32 +172,58 @@ const AdminDashboard = () => {
         </div>
 
         {/* Monthly Grievance Trends */}
-        <div className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-transform transform hover:scale-105">
-          <h3 className="text-xl font-semibold text-gray-700 mb-4">📅 Monthly Grievance Trends</h3>
-          <ResponsiveContainer width="100%" height={250}>
+        <div className="bg-white border border-gray-200 p-6 rounded-xl shadow-xs">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+            <h3 className="text-base font-bold text-gray-800">
+              Monthly Grievance Trends
+            </h3>
+            <TrendingUp size={18} className="text-emerald-600" />
+          </div>
+          <ResponsiveContainer width="100%" height={260}>
             <LineChart data={lineData}>
-              <XAxis dataKey="name" />
-              <YAxis />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+              <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#4B5563" }} />
+              <YAxis tick={{ fontSize: 12, fill: "#4B5563" }} />
               <Tooltip />
-              <Line type="monotone" dataKey="value" stroke="#10B981" strokeWidth={3} />
+              <Line
+                type="monotone"
+                dataKey="value"
+                stroke="#10B981"
+                strokeWidth={2.5}
+                dot={{ r: 3.5 }}
+              />
             </LineChart>
           </ResponsiveContainer>
         </div>
 
         {/* AI Resolution Efficiency */}
-        <div className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-transform transform hover:scale-105">
-          <h3 className="text-xl font-semibold text-gray-700 mb-4">🤖 AI Resolution Efficiency</h3>
-          <ResponsiveContainer width="100%" height={250}>
+        <div className="bg-white border border-gray-200 p-6 rounded-xl shadow-xs">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+            <h3 className="text-base font-bold text-gray-800">
+              AI Resolution Efficiency
+            </h3>
+            <Cpu size={18} className="text-red-500" />
+          </div>
+          <ResponsiveContainer width="100%" height={260}>
             <ScatterChart>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis type="number" dataKey="x" name="Days Taken" />
-              <YAxis type="number" dataKey="y" name="Resolved Cases" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+              <XAxis
+                type="number"
+                dataKey="x"
+                name="Days Taken"
+                tick={{ fontSize: 12, fill: "#4B5563" }}
+              />
+              <YAxis
+                type="number"
+                dataKey="y"
+                name="Resolved Cases"
+                tick={{ fontSize: 12, fill: "#4B5563" }}
+              />
               <Tooltip cursor={{ strokeDasharray: "3 3" }} />
               <Scatter data={scatterData} fill="#EF4444" />
             </ScatterChart>
           </ResponsiveContainer>
         </div>
-
       </div>
     </div>
   );

@@ -1,38 +1,49 @@
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
+import { Search } from "lucide-react";
 
-const FilterTabs = ({ grievances, setFilteredGrievances }) => {
+const tabs = [
+  "All",
+  "Resolution Provided",
+  "Under Review",
+  "Investigation",
+  "Complaint Filed",
+];
+
+const FilterTabs = ({ grievances = [], setFilteredGrievances, onFilterChange }) => {
   const [selectedTab, setSelectedTab] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const tabs = ["All", "Resolution Provided", "Under Review", "Investigation", "Complaint Filed"];
+  useEffect(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = grievances.filter((g) => {
+      const matchesTab =
+        selectedTab === "All" ||
+        (g.currentStatus || "").toLowerCase() === selectedTab.toLowerCase();
+      const matchesSearch =
+        !q ||
+        (g.complainantName || "").toLowerCase().includes(q) ||
+        (g.grievanceCode || "").toLowerCase().includes(q) ||
+        (g.complainantEmail || "").toLowerCase().includes(q);
+      return matchesTab && matchesSearch;
+    });
 
-  const filterGrievances = (status) => {
-    setSelectedTab(status);
-    if (status === "All") {
-        // console.log("bye");
-      setFilteredGrievances(grievances);
-    } else {
-        // console.log("hi");
-        // console.log(status);
-        // console.log(grievances);
-        // grievances.filter((g) => console.log(g.currentStatus));
-      setFilteredGrievances(
-        grievances.filter((g) => g.currentStatus.toLowerCase() === status.toLowerCase())
-      );
-    }
-  };
+    setFilteredGrievances(filtered);
+    if (onFilterChange) onFilterChange();
+  }, [grievances, selectedTab, searchQuery, setFilteredGrievances, onFilterChange]);
 
   return (
-    <div className="flex flex-col sm:flex-row justify-between items-center mb-6 space-y-4 sm:space-y-0 ">
+    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-4 border-b border-gray-200 bg-white">
       {/* Tabs */}
-      <div className="flex space-x-4 bg-gray-100 p-2 rounded-lg shadow-md ">
+      <div className="flex flex-wrap gap-1.5 bg-gray-100 p-1 rounded-lg">
         {tabs.map((tab) => (
           <button
             key={tab}
-            onClick={() => filterGrievances(tab)}
-            className={`py-2 px-6 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
+            type="button"
+            onClick={() => setSelectedTab(tab)}
+            className={`py-1.5 px-3.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
               selectedTab === tab
-                ? "bg-gray-900 text-white shadow-lg"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                ? "bg-gray-900 text-white shadow-xs"
+                : "text-gray-700 hover:bg-gray-200"
             }`}
           >
             {tab}
@@ -41,25 +52,18 @@ const FilterTabs = ({ grievances, setFilteredGrievances }) => {
       </div>
 
       {/* Search Bar */}
-      <div className="relative w-full sm:w-80">
+      <div className="relative w-full lg:w-72 shrink-0">
+        <Search
+          size={15}
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+        />
         <input
           type="text"
-          placeholder="🔍 Search grievances..."
-          className="w-full p-3 pl-10 text-sm bg-white border border-gray-300 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-gray-800"
-          onChange={(e) => {
-            const searchQuery = e.target.value.toLowerCase();
-            setFilteredGrievances(
-              grievances.filter(
-                (g) =>
-                  g.complainantName.toLowerCase().includes(searchQuery) ||
-                  g.grievanceCode.toLowerCase().includes(searchQuery)
-              )
-            );
-          }}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search name, email, or code..."
+          className="w-full pl-9 pr-3 py-2 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-gray-800/15 focus:border-gray-800 transition"
         />
-        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-
-        </span>
       </div>
     </div>
   );

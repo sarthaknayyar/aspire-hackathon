@@ -1,23 +1,24 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { useNavigate, Link } from "react-router-dom";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { useAuth } from "../../context/AuthContext";
+import { Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 
 export default function LoginForm() {
-  const { setIsLoggedIn } = useAuth(); // Get the setter  
-  const [securityCode, setSecurityCode] = useState("");
+  const { setIsLoggedIn } = useAuth();
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [status, setStatus] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  async function handleLogin() {
+  async function handleLogin(e) {
+    if (e) e.preventDefault();
     setStatus(null);
     setLoading(true);
     try {
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
-
       const response = await fetch("https://aspire-hackathon.onrender.com/user/login", {
         method: "POST",
         headers: {
@@ -27,7 +28,6 @@ export default function LoginForm() {
         credentials: "include",
       });
 
-      // Try to parse JSON if possible
       let data = null;
       const contentType = response.headers.get("content-type") || "";
       if (contentType.includes("application/json")) {
@@ -35,20 +35,19 @@ export default function LoginForm() {
       }
 
       if (response.ok) {
-        // Successful login
         const token = data?.token || "";
         const user = data?.user || {};
 
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("token", token);
         localStorage.setItem("user", JSON.stringify(user));
-        setIsLoggedIn(true); // update Header reactively
+        setIsLoggedIn(true);
 
         toast.success(data?.message || "Login successful");
         navigate("/");
       } else {
-        // Error cases (400, 401, 404, 500, etc.)
-        const msg = (data && data.message) ? data.message : `Login failed (${response.status})`;
+        const msg =
+          data && data.message ? data.message : `Login failed (${response.status})`;
         setStatus(msg);
         toast.error(msg);
       }
@@ -63,66 +62,111 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 bg-fill bg-center relative"
+    <div
+      className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 bg-cover bg-center relative px-4 py-12"
       style={{ backgroundImage: "url('/images/login-bg.jpg')" }}
     >
-      <div className="bg-white p-8 rounded-2xl shadow-xl w-96">
-        {/* Title */}
-        <h2 className="text-2xl font-bold text-center text-gray-800">User Login</h2>
-        <p className="text-gray-500 text-center mt-1">
-          Welcome back! Please enter your credentials.
-        </p>
+      <div className="absolute inset-0 bg-blue-950/45" />
+      <ToastContainer />
 
-        {/* Username/Email/Mobile Input */}
-        <div className="mt-6">
-          <label className="text-sm font-semibold text-gray-600">Email / Mobile No</label>
-          <div className="flex items-center border rounded-lg p-2 mt-1 bg-gray-100 focus-within:ring-2 focus-within:ring-indigo-400">
-            <input
-              type="text"
-              id="email"
-              name="email"
-              placeholder="Enter your details"
-              className="w-full bg-transparent outline-none"
-            />
-          </div>
+      <div className="relative z-10 w-full max-w-md bg-white border border-gray-200 rounded-xl shadow-xl p-7 sm:p-8">
+        <div className="mb-6">
+          <p className="text-xs font-semibold uppercase tracking-widest text-blue-700 mb-1">
+            Citizen Access
+          </p>
+          <h2 className="text-2xl font-bold text-gray-800 tracking-tight">
+            User Login
+          </h2>
+          <p className="text-sm text-gray-500 mt-1">
+            Sign in to lodge grievances and monitor your submissions.
+          </p>
         </div>
 
-        {/* Password Input */}
-        <div className="mt-4">
-          <label className="text-sm font-semibold text-gray-600">Password</label>
-          <div className="flex items-center border rounded-lg p-2 mt-1 bg-gray-100 focus-within:ring-2 focus-within:ring-indigo-400">
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="Enter your password"
-              className="w-full bg-transparent outline-none"
-            />
+        <form onSubmit={handleLogin} className="space-y-4">
+          <div>
+            <label
+              htmlFor="email"
+              className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
+            >
+              Email / Mobile No
+            </label>
+            <div className="flex items-center gap-2.5 border border-gray-300 rounded-lg px-3 py-2.5 bg-gray-50 focus-within:bg-white focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-indigo-400/30 transition">
+              <Mail size={16} className="text-gray-400 shrink-0" />
+              <input
+                type="text"
+                id="email"
+                name="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full bg-transparent outline-none text-sm text-gray-800"
+                required
+              />
+            </div>
           </div>
-        </div>
 
-        {/* Status Message */}
-        {status && <p className="text-red-600 text-sm mt-2 text-center">{status}</p>}
+          <div>
+            <label
+              htmlFor="password"
+              className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5"
+            >
+              Password
+            </label>
+            <div className="flex items-center gap-2.5 border border-gray-300 rounded-lg px-3 py-2.5 bg-gray-50 focus-within:bg-white focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-indigo-400/30 transition">
+              <Lock size={16} className="text-gray-400 shrink-0" />
+              <input
+                type={showPassword ? "text" : "password"}
+                id="password"
+                name="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="w-full bg-transparent outline-none text-sm text-gray-800"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((p) => !p)}
+                className="text-gray-400 hover:text-gray-600 cursor-pointer"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
+          </div>
 
-        {/* Login Button */}
-        <button
-          className={`w-full py-3 rounded-full font-semibold shadow-md mt-6 hover:shadow-lg transition-all duration-300 
-            ${loading ? "opacity-60 cursor-not-allowed" : "bg-gradient-to-r from-[#ffb703] to-[#fb8500] text-white"}`}
-          onClick={handleLogin}
-          disabled={loading}
-        >
-          {loading ? "Logging in..." : "Login ➜"}
-        </button>
-        <ToastContainer />
+          {status && (
+            <div className="rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700">
+              {status}
+            </div>
+          )}
 
-        {/* Links */}
-        <div className="text-center mt-4 text-sm text-gray-600">
-          <a href="#" className="hover:text-indigo-700 transition">Forgot Password</a> | 
-          <a href="#" className="hover:text-indigo-700 ml-2 transition">Forgot Username</a>
-          <br />
-          <a href="/signup" className="hover:text-indigo-700 font-medium transition">
-            Click here to Sign Up
-          </a>
+          <button
+            type="submit"
+            disabled={loading}
+            className={`w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold shadow-sm transition-all cursor-pointer ${
+              loading
+                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                : "bg-gradient-to-r from-[#ffb703] to-[#fb8500] text-white hover:brightness-105"
+            }`}
+          >
+            {loading ? "Signing in..." : "Login"}
+            {!loading && <ArrowRight size={16} />}
+          </button>
+        </form>
+
+        <div className="mt-6 pt-5 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-600">
+          <div className="flex items-center gap-3">
+            <Link to="/contact" className="hover:text-indigo-700 transition">
+              Need help?
+            </Link>
+          </div>
+          <Link
+            to="/signup"
+            className="font-semibold text-blue-700 hover:text-indigo-700 transition"
+          >
+            Create an account →
+          </Link>
         </div>
       </div>
     </div>
