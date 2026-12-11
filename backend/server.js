@@ -34,7 +34,7 @@ const JINA_EMBEDDING_MODEL = "jina-embeddings-v2-base-en";
 // ===== Groq for Chat =====
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions";
-const GROQ_CHAT_MODEL = "llama-3.1-8b-instant";
+const GROQ_CHAT_MODEL = "openai/gpt-oss-120b";
 
 // ===== Pinecone Client (Modern SDK) =====
 const { Pinecone } = require("@pinecone-database/pinecone");
@@ -234,7 +234,7 @@ app.post("/api/transcribe", (req, res) => {
       const groqResponse = await axios.post(
         GROQ_CHAT_URL,
         {
-          model: "llama-3.1-8b-instant",
+          model: "openai/gpt-oss-120b",
           messages: [{ role: "user", content: prompt }]
         },
         {
