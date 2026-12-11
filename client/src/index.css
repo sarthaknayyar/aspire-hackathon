@@ -1,1 +1,161 @@
 @import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Lexend Deca", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Montserrat", "Lexend Deca", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.chatbot-markdown {
+  font-size: 0.925rem;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.chatbot-markdown > *:first-child {
+  margin-top: 0;
+}
+
+.chatbot-markdown > *:last-child {
+  margin-bottom: 0;
+}
+
+.chatbot-markdown h1,
+.chatbot-markdown h2 {
+  font-family: "Montserrat", "Lexend Deca", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-top: 1.35rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.chatbot-markdown h3,
+.chatbot-markdown h4 {
+  font-family: "Montserrat", "Lexend Deca", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 1.1rem;
+  margin-bottom: 0.45rem;
+}
+
+.chatbot-markdown p {
+  margin-bottom: 0.75rem;
+}
+
+.chatbot-markdown strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.chatbot-markdown ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin: 0.6rem 0 0.9rem;
+}
+
+.chatbot-markdown ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin: 0.6rem 0 0.9rem;
+}
+
+.chatbot-markdown li {
+  margin-bottom: 0.35rem;
+  padding-left: 0.2rem;
+}
+
+.chatbot-markdown li::marker {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.chatbot-markdown hr {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.25rem 0;
+}
+
+.chatbot-markdown a {
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chatbot-markdown a:hover {
+  color: #1e40af;
+}
+
+.chatbot-markdown blockquote {
+  border-left: 3px solid #3b82f6;
+  background-color: #eff6ff;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 0.85rem 0;
+  color: #1e3a8a;
+}
+
+.chatbot-markdown code {
+  background-color: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #dbeafe;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.82rem;
+}
+
+.chatbot-markdown .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.9rem 0;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.6rem;
+  background-color: #ffffff;
+}
+
+.chatbot-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  text-align: left;
+}
+
+.chatbot-markdown thead {
+  background-color: #eff6ff;
+  color: #1e3a8a;
+  border-bottom: 1px solid #bfdbfe;
+}
+
+.chatbot-markdown th {
+  padding: 0.65rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.chatbot-markdown td {
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid #e5e7eb;
+  vertical-align: top;
+  color: #374151;
+}
+
+.chatbot-markdown tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}

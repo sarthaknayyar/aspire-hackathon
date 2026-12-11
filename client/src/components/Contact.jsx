@@ -1,111 +1,210 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Mail, Phone, Clock, Newspaper, CheckCircle2 } from "lucide-react";
+
 export default function Contact() {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center p-6">
-      <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 bg-white rounded-2xl shadow-2xl p-8">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto bg-white border border-blue-200/80 rounded-xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Section: Contact Information */}
-        <div className="space-y-6">
-          <h1 className="text-4xl font-extrabold text-gray-800">
-            Get in Touch
-          </h1>
-          <p className="text-lg text-gray-600">
-            Contact us through email, phone, or fill out the form below to submit your grievance. Our team will address your concerns promptly.
-          </p>
-          <div>
-            <p className="text-lg text-gray-800 font-semibold">
-              Email:
-              <a href="mailto:grievances@uttarpradeshgovt.com" className="text-blue-600">
-                grievances@uttarpradeshgovt.com
-              </a>
-            </p>
+        <div className="lg:col-span-5 bg-blue-50/70 border-b lg:border-b-0 lg:border-r border-blue-200/80 p-7 sm:p-10 flex flex-col justify-between gap-8">
+          <div className="space-y-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-blue-700 mb-1.5">
+                Support Desk
+              </p>
+              <h1 className="text-3xl font-extrabold text-gray-800 tracking-tight">
+                Get in Touch
+              </h1>
+              <p className="text-sm text-gray-600 mt-2 leading-relaxed">
+                Reach out through email, phone, or the inquiry form. Our redressal
+                support team responds promptly during working hours.
+              </p>
+            </div>
 
-            <p className="text-lg text-gray-800 font-semibold">
-              Phone: <span className="text-blue-600">+1 800-123-4567</span>
-            </p>
+            <div className="space-y-4 pt-2">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                  <Mail size={16} />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    Grievance Email
+                  </p>
+                  <a
+                    href="mailto:grievances@uttarpradeshgovt.com"
+                    className="text-sm font-semibold text-blue-600 hover:underline break-all"
+                  >
+                    grievances@uttarpradeshgovt.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                  <Phone size={16} />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    Helpline
+                  </p>
+                  <p className="text-sm font-semibold text-blue-600 font-mono">
+                    +1 800-123-4567
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                  <Clock size={16} />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    Support Hours
+                  </p>
+                  <p className="text-sm text-gray-700">Monday to Friday, 9:00 AM – 6:00 PM</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                  <Newspaper size={16} />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    Media Inquiries
+                  </p>
+                  <a
+                    href="mailto:mediasupport@uttarpradeshgovt.com"
+                    className="text-sm font-semibold text-blue-600 hover:underline break-all"
+                  >
+                    mediasupport@uttarpradeshgovt.com
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
-          <a
-            href="./faq"
-            className="text-blue-600 font-medium underline hover:text-blue-700"
-          >
-            FAQ's
-          </a>
-          <div className="space-y-4">
-            <div>
-              <h2 className="text-xl font-bold text-gray-800">
-                Support Hours
-              </h2>
-              <p className="text-gray-600">
-                Monday to Friday, 9 AM to 6 PM
-              </p>
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-gray-800">
-                Feedback & Suggestions
-              </h2>
-              <p className="text-gray-600">
-                We value your feedback and continuously improve based on your suggestions.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-gray-800">Media Inquiries</h2>
-              <p className="text-lg text-gray-800 font-semibold">
-                Email:
-                <a href="mailto: mediasupport@uttarpradeshgovt.com" className="text-blue-600">
-                  mediasupport@uttarpradeshgovt.com
-                </a>
-              </p>
 
-            </div>
+          <div className="pt-5 border-t border-blue-200/80 flex items-center justify-between text-sm">
+            <span className="text-gray-600">Looking for quick answers?</span>
+            <Link
+              to="/faqs"
+              className="font-semibold text-blue-600 hover:text-blue-800 underline underline-offset-4"
+            >
+              Read FAQs →
+            </Link>
           </div>
         </div>
 
         {/* Right Section: Contact Form */}
-        <div className="bg-gradient-to-br from-white to-gray-100 p-8 rounded-xl shadow-lg">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">Contact Us</h2>
-          <form className="space-y-6">
-            <div className="grid grid-cols-2 gap-4">
-              <input
-                type="text"
-                placeholder="First Name"
-                className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-              />
-              <input
-                type="text"
-                placeholder="Last Name"
-                className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-              />
-            </div>
-            <input
-              type="email"
-              placeholder="Your Email"
-              className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-            />
-            <div className="grid grid-cols-3 gap-4">
-              <select
-                className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+        <div className="lg:col-span-7 p-7 sm:p-10">
+          <h2 className="text-xl font-bold text-gray-800 mb-1">Send a Message</h2>
+          <p className="text-sm text-gray-500 mb-6">
+            Share feedback, suggestions, or general portal inquiries.
+          </p>
+
+          {submitted ? (
+            <div className="rounded-xl bg-blue-50 border border-blue-200 p-6 text-center space-y-3">
+              <CheckCircle2 size={36} className="mx-auto text-blue-600" />
+              <h3 className="text-lg font-bold text-gray-800">Message Received</h3>
+              <p className="text-sm text-gray-600 max-w-md mx-auto">
+                Thank you for reaching out. Our support team will review your message and
+                respond shortly.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="mt-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition cursor-pointer"
               >
-                <option value="+62">+62</option>
-                <option value="+91">+91</option>
-                <option value="+1">+1</option>
-              </select>
-              <input
-                type="text"
-                placeholder="Phone Number"
-                className="col-span-2 w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-              />
+                Send another message
+              </button>
             </div>
-            <textarea
-              placeholder="How can we help?"
-              className="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-              rows="4"
-            ></textarea>
-            <button
-              type="submit"
-              className="w-full bg-blue-600 text-white font-bold py-4 rounded-lg shadow-lg hover:bg-blue-700 transition-all"
-            >
-              Submit
-            </button>
-          </form>
-          <p className="text-sm text-gray-500 mt-4">
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
+                    First Name
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="First name"
+                    required
+                    className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 outline-none transition"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
+                    Last Name
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Last name"
+                    required
+                    className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 outline-none transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                  className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 outline-none transition"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
+                  Phone Number
+                </label>
+                <div className="grid grid-cols-4 gap-3">
+                  <select className="col-span-1 px-3 py-2.5 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 outline-none transition">
+                    <option value="+91">+91</option>
+                    <option value="+1">+1</option>
+                    <option value="+62">+62</option>
+                  </select>
+                  <input
+                    type="tel"
+                    placeholder="Phone number"
+                    className="col-span-3 px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 outline-none transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
+                  Message
+                </label>
+                <textarea
+                  placeholder="How can we help?"
+                  rows="4"
+                  required
+                  className="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 outline-none transition"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-3 rounded-lg shadow-xs transition cursor-pointer"
+              >
+                Submit Inquiry
+              </button>
+            </form>
+          )}
+
+          <p className="text-xs text-gray-500 mt-4">
             By contacting us, you agree to our{" "}
             <a href="#" className="text-blue-600 underline">
               Terms of Service
@@ -113,7 +212,8 @@ export default function Contact() {
             and{" "}
             <a href="#" className="text-blue-600 underline">
               Privacy Policy
-            </a>.
+            </a>
+            .
           </p>
         </div>
       </div>

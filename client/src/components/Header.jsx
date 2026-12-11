@@ -1,54 +1,59 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { Home as HomeIcon, Phone, ArrowLeft } from "lucide-react";
 
 const Header = () => {
-  const [active, setActive] = useState("");
+  const location = useLocation();
+
+  const navLinks = [
+    { name: "Dashboard", path: "/homepage", icon: HomeIcon },
+    { name: "Contact Us", path: "/homepage/contact", icon: Phone },
+  ];
 
   return (
-    <header className=" text-white px-8 py-4 flex justify-between items-center shadow-md"
-    style={{ backgroundColor: "#83a2d4" }}>
-      {/* Logo */}
-      <div 
-      className="text-2xl font-bold"
-  >
-        <Link to="/" className="hover:text-gray-300">JansunwAI</Link>
-      </div>
+    <header
+      className="sticky top-0 z-40 text-white border-b border-white/20 shadow-sm"
+      style={{ backgroundColor: "#83a2d4" }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Brand */}
+        <Link to="/" className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-md bg-blue-900 text-white flex items-center justify-center font-bold text-sm">
+            J
+          </div>
+          <span className="text-lg font-bold tracking-tight text-white">
+            JansunwAI
+          </span>
+        </Link>
 
-      {/* Navigation Menu */}
-      <nav className="relative">
-        <ul className="flex space-x-6">
-          {[
-            { name: "Home", path: "/homepage" },
-            { name: "Contact Us", path: "/homepage/contact" },
-          ].map((item, index) => (
-            <li
-              key={index}
-              onClick={() => setActive(item.name)}
-              className="relative cursor-pointer px-4 py-2 transition group"
-            >
-              {/* Capsule Effect (Stays when active) */}
-              <span
-                className={`absolute inset-0 bg-white rounded-full transition-all duration-300 ease-in-out 
-                ${
-                  active === item.name
-                    ? "opacity-100 scale-x-100"
-                    : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
-                }`}
-              ></span>
-
-              {/* Menu Item Text */}
+        {/* Navigation Menu */}
+        <nav className="flex items-center gap-1.5" aria-label="Secondary navigation">
+          <Link
+            to="/"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium text-white/90 hover:bg-white/20 transition-colors"
+          >
+            <ArrowLeft size={14} />
+            Portal Home
+          </Link>
+          {navLinks.map((item) => {
+            const Icon = item.icon;
+            const active = location.pathname === item.path;
+            return (
               <Link
+                key={item.path}
                 to={item.path}
-                className={`relative z-10 transition-colors duration-300 ${
-                  active === item.name ? "text-blue-900" : "group-hover:text-blue-900"
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-white text-blue-900 shadow-xs"
+                    : "text-white/95 hover:bg-white/20"
                 }`}
               >
+                <Icon size={14} />
                 {item.name}
               </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+            );
+          })}
+        </nav>
+      </div>
     </header>
   );
 };

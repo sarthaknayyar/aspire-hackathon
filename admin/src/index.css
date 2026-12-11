@@ -1,2 +1,177 @@
 @import "tailwindcss";
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Lexend Deca", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Montserrat", "Lexend Deca", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.ai-markdown {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.ai-markdown > *:first-child {
+  margin-top: 0;
+}
+
+.ai-markdown > *:last-child {
+  margin-bottom: 0;
+}
+
+.ai-markdown h1,
+.ai-markdown h2 {
+  font-family: "Montserrat", "Lexend Deca", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #14532d;
+  margin-top: 1.25rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #dcfce7;
+}
+
+.ai-markdown h3,
+.ai-markdown h4 {
+  font-family: "Montserrat", "Lexend Deca", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.ai-markdown p {
+  margin-bottom: 0.7rem;
+}
+
+.ai-markdown strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.ai-markdown ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin: 0.55rem 0 0.85rem;
+}
+
+.ai-markdown ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin: 0.55rem 0 0.85rem;
+}
+
+.ai-markdown li {
+  margin-bottom: 0.35rem;
+  padding-left: 0.15rem;
+}
+
+.ai-markdown li::marker {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.ai-markdown hr {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.15rem 0;
+}
+
+.ai-markdown a {
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ai-markdown a:hover {
+  color: #1e40af;
+}
+
+.ai-markdown blockquote {
+  border-left: 3px solid #16a34a;
+  background-color: #f0fdf4;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 0.8rem 0;
+  color: #14532d;
+}
+
+.ai-markdown code {
+  background-color: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.ai-markdown pre {
+  background-color: #111827;
+  color: #f9fafb;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 0.85rem 0;
+}
+
+.ai-markdown pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.ai-markdown .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.85rem 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+}
+
+.ai-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  text-align: left;
+}
+
+.ai-markdown thead {
+  background-color: #f0fdf4;
+  color: #14532d;
+  border-bottom: 1px solid #bbf7d0;
+}
+
+.ai-markdown th {
+  padding: 0.6rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.ai-markdown td {
+  padding: 0.6rem 0.85rem;
+  border-top: 1px solid #e5e7eb;
+  vertical-align: top;
+  color: #374151;
+}
+
+.ai-markdown tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
